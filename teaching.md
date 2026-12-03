@@ -68,10 +68,10 @@ On pourra commencer par un quartier avant de passer à une commune entière puis
   <span class="ecg-line ecg-line--after"></span>
 </div>
 
-- **Groupes** : le projet se fait en groupes de 3 à 4 étudiants. Il est divisé en 3 jalons, chacun associé au rendu d'un court rapport, du code source et d'une démonstration. Le dernier rendu est aussi associé à une soutenance.
-- **Rendus** : chaque rendu est à envoyer la veille du TP, à minuit : envoyez le hash du commit, par mail à maxime.gonthier@inria.fr, correspondant de votre dépôt GitHub (privé), auquel vous aurez donné accès à `MaximeGonthier`. Un rendu contient un rapport de 2 ou 3 pages et le code.
+- **Groupes** : le projet se fait en groupes de 3 à 4 étudiants. Il est divisé en 3 jalons, chacun associé au rendu d'un court rapport (sauf le dernier), du code source et d'une démonstration. Le dernier rendu est aussi associé à une soutenance.
+- **Rendus** : chaque rendu est à envoyer la veille du TP, à minuit : envoyez le hash du commit, par mail à maxime.gonthier@inria.fr, correspondant de votre dépôt GitHub (privé), auquel vous aurez donné accès à `MaximeGonthier`. Un rendu contient un rapport de 2 ou 3 pages (sauf le dernier) et le code.
 - **Démonstration** : le lendemain, en TP, chaque groupe fait une démo (pas de slides nécessaire) à partir de ce commit et répond aux questions.
-- **Soutenance** : le XX/01 au XX (salle XX), XX à XX minutes par groupe + XX minutes de questions. Démonstration du code découpé en étapes lancées séparément (scripts, commandes bash) et slides présentant résultats, performances, comparaisons avec des baselines et justification des choix.
+- **Soutenance** : le 07/01 au CREMI (salle 203), 10 minutes par groupe + 10 minutes de questions.
 - **Visualisations** : indispensables, pour les rendus comme pour la soutenance (cartes des DAE choisis et des zones couvertes/non couvertes, courbes de performance, ...).
 - **Démarche** : l'objectif est d'avoir une démarche scientifique. Justifiez vos choix, cherchez les cas limites et les limitations de votre approche, puis documentez-les ou étudiez-les.
 - **LLM** : non autorisés pour la rédaction des rapports.
@@ -204,6 +204,77 @@ Fournissez un petit rapport expliquant :
 
 Vous pouvez imaginer/tester d'autres algorithmes. Toute autre idée de bonus est la bienvenue.
 
+## Rendu 3 (deadline pour le rendu du code = 06/01/27 à 23h59 - maxime.gonthier@inria.fr) : quels sites candidats équiper ?
+{: #rendu-3 .section-heading .section-heading--ecg}
+
+<div class="ecg-divider" aria-hidden="true">
+  <span class="ecg-line ecg-line--before"></span>
+  <svg class="ecg-beat" viewBox="0 0 72 34" width="72" height="34" focusable="false"><path pathLength="1" d="M0 20H10C12 20 13 16 16 16C19 16 20 20 22 20H27L29 23L34 3L39 31L42 20H48C51 20 52 14 56 14C60 14 61 20 64 20H72"/></svg>
+  <span class="ecg-line ecg-line--after"></span>
+</div>
+
+### 3.0. Informations sur l'emploi du temps
+Le 8 dec (mardi): TP.
+Le 16 dec: 2 TP à la suite (donc de 8h à 12h15).
+Soutenance le 07/01/27 de 13h00 à 15h00 - salle 203. Ordre de passage envoyé par mail il y a quelques jours.
+
+### 3.1. Sites candidats : BPE
+
+La Base Permanente des Équipements recense, pour toute la France, les équipements et services accessibles au public, géolocalisés (une ligne = un équipement et ses coordonnées) et classés selon une nomenclature de 235 types (voir `TYPEQU`).
+
+- [Fichier détail 2025 des équipements géolocalisés](https://www.insee.fr/fr/statistiques/8217525)
+- [Nomenclature des types d'équipement](https://www.insee.fr/fr/metadonnees/source/fichier/TYPEQU_2025.csv)
+- [Dictionnaire des variables](https://www.insee.fr/fr/metadonnees/source/fichier/BPE25_anonymisee_dictionnaire_variables.html)
+
+Ce sont les variables de décision de votre problème : c'est parmi ces lieux que vous choisirez ceux à équiper. À vous de décider quels types d'équipement constituent des sites candidats plausibles pour accueillir un DAE, et de justifier ce choix dans votre rapport. Quelques codes `TYPEQU` utiles en tant qu'exemples :
+
+| Code | Équipement
+|------|------------
+| `D307` | Pharmacie
+| `A129` | Mairie
+| `F307` | Bibliothèque
+| `C107 C108 C109` | Écoles maternelle / primaire
+| `C201`, `C301` | Collège, lycée
+| `E107 E108 E109` | Gares
+
+Le fichier étant volumineux, filtrez-le dès la lecture pour ne garder que ce qui vous est utile.
+
+### 3.2. Problème
+
+Dans ce rendu, un DAE ne peut être installé que sur un site candidat de la BPE. Comme au rendu 2, les DAE existants sont ignorés : aucun site n'est équipé au départ.
+
+> Étant donné les carreaux de population, un ensemble de sites candidats qui peuvent accueillir un DAE et un paramètre X, trouver le plus petit ensemble de sites candidats à équiper de sorte que tout carreau soit à au plus X minutes de marche d'un site équipé.
+
+Un carreau qui contient un site équipé est couvert.
+
+Un carreau qu'aucun site candidat n'atteint en X minutes ne pourra jamais être couvert : détectez-le et signalez-le.
+
+### 3.3. Travail demandé
+
+Par rapport au rendu 2, le graphe change : les sommets de décision sont les sites candidats de la BPE, et non plus les carreaux.
+
+- Une réduction vers Ensemble Dominant avec les carreaux comme points à couvrir et les sites candidats comme emplacements possibles.
+- Vos algorithmes du rendu 2 (bruteforce, Branch-and-Bound,
+  algorithme progressif) adaptés à ce graphe.
+- Au moins 2 nouveaux algorithmes approximatifs (approximatifs = un algorithme en temps polynomial qui ne garantit pas d'obtenir la solution optimale, mais une solution « pas trop mauvaise »). L'objectif est de trouver des solutions de qualité comparable à celles du rendu 2, mais beaucoup plus rapidement. Pour chacun des nouveaux algo justifiez votre intuition et expliquez comment il fonctionne.
+- Des tests de performance avec tous vos algorithmes (sauf si prohibitif en temps de calcul, dans ce cas mentionnez le) sur des zones de tailles croissantes (par
+  exemple quartier, commune, métropole) et pour plusieurs valeurs de X. Montrez avec des graphiques le temps de calcul et le nombre de DAE de chaque solution.
+- Dans la base de donnée, chaque carreau est associé à un certain nombre d'habitants. Résolvez une version budgétée du problème, qui devient :
+
+  > Étant donné les carreaux de population, un ensemble de sites candidats qui peuvent accueillir un DAE, un paramètre X et un budget k, trouver un ensemble d'au plus k sites candidats à équiper de sorte que la population totale des carreaux à au plus X minutes de marche d'un site équipé soit maximale.
+
+  Les algorithmes précédents sont-ils adaptables à cette version ? Si oui, comment ? Si non, pourquoi ? Évaluez vos anciens algorithmes et vos algorithmes adaptés sur ce problème budgété, et montrez avec des graphiques le temps de calcul et la population couverte par chaque solution en faisant varier k.
+
+### 3.4. Bonus
+
+D'autres variantes ou analyses bonus sont les bienvenues.
+
+### 3.5. Soutenance
+
+Pas de rapport à rendre pour ce rendu. Cependant envoyez moi bien le code le 06/01/27 à 23h59.
+Préparez des slides pour votre soutenance présentant le jalon 3. La présentation ne dure que 10 minutes. Présentez vos choix de design, vos algorithmes et vos résultats. Consacrez au moins 3 minutes à la version budgétée du problème. Commencez la soutenance par une très rapide démo du code.
+La présentation est suivie de 10 minutes de questions.
+
 </div>
 
 <div lang="en" markdown="1">
@@ -236,10 +307,10 @@ You can start with a neighborhood, then move on to a whole municipality and poss
   <span class="ecg-line ecg-line--after"></span>
 </div>
 
-- **Groups**: the project is done in groups of 3 to 4 students. It is split into 3 milestones, each with a short report, the source code and a demo. The last milestone also includes a final presentation.
-- **Submissions**: each submission is due at midnight on the day before the lab session. Send the hash of the matching commit, by e-mail to maxime.gonthier@inria.fr, in your (private) GitHub repository, to which you will have given access to `MaximeGonthier`. A submission contains a 2 to 3 page report and the code.
+- **Groups**: the project is done in groups of 3 to 4 students. It is split into 3 milestones, each with a short report (except the last one), the source code and a demo. The last milestone also includes a final presentation.
+- **Submissions**: each submission is due at midnight on the day before the lab session. Send the hash of the matching commit, by e-mail to maxime.gonthier@inria.fr, in your (private) GitHub repository, to which you will have given access to `MaximeGonthier`. A submission contains a 2 to 3 page report (except the last one) and the code.
 - **Demo**: the next day, during the lab session, each group gives a demo (no slides needed) from that commit and answers questions.
-- **Final presentation**: on XX/01 at XX (room XX), XX to XX minutes per group + XX minutes of questions. A demo of the code split into steps run separately (scripts, bash commands), and slides presenting results, performance, comparisons with baselines and the reasons for your choices.
+- **Final presentation**: on January 7 at CREMI (room 203), 10 minutes per group + 10 minutes of questions.
 - **Visualizations**: essential, for the submissions as well as the final presentation (maps of the chosen AEDs and of covered/uncovered areas, performance curves, etc.).
 - **Approach**: the goal is to work scientifically. Justify your choices, look for edge cases and for the limitations of your approach, then document or study them.
 - **LLMs**: not allowed for writing the reports.
@@ -371,6 +442,76 @@ Provide a short report explaining:
 ### 2.4. Bonus
 
 You can design and test other algorithms. Any other bonus idea is welcome.
+
+## Milestone 3 (code deadline = January 6, 2027 at 23h59 - maxime.gonthier@inria.fr): which candidate sites should get the AEDs?
+{: #milestone-3 .section-heading .section-heading--ecg}
+
+<div class="ecg-divider" aria-hidden="true">
+  <span class="ecg-line ecg-line--before"></span>
+  <svg class="ecg-beat" viewBox="0 0 72 34" width="72" height="34" focusable="false"><path pathLength="1" d="M0 20H10C12 20 13 16 16 16C19 16 20 20 22 20H27L29 23L34 3L39 31L42 20H48C51 20 52 14 56 14C60 14 61 20 64 20H72"/></svg>
+  <span class="ecg-line ecg-line--after"></span>
+</div>
+
+### 3.0. Schedule
+
+- Dec 8 (Tuesday): lab session.
+- Dec 16: two lab sessions back to back (so from 8:00 to 12:15).
+- Final presentation on January 7, 2027, from 13:00 to 15:00, room 203. The presentation order was sent by e-mail a few days ago.
+
+### 3.1. Candidate sites: BPE
+
+The Base Permanente des Équipements (BPE, INSEE's permanent database of facilities) lists, for the whole of France, the facilities and services open to the public. Each one is geolocated (one row = one facility and its coordinates) and classified into one of 235 types (see `TYPEQU`).
+
+- [2025 detailed file of geolocated facilities](https://www.insee.fr/fr/statistiques/8217525)
+- [Facility type nomenclature](https://www.insee.fr/fr/metadonnees/source/fichier/TYPEQU_2025.csv) (in French)
+- [Variable dictionary](https://www.insee.fr/fr/metadonnees/source/fichier/BPE25_anonymisee_dictionnaire_variables.html) (in French)
+
+These are the decision variables of your problem: you will choose the sites to equip from among these places. It is up to you to decide which facility types are plausible candidate sites for an AED, and to justify this choice in your report. A few useful `TYPEQU` codes, as examples:
+
+| Code | Facility
+|------|------------
+| `D307` | Pharmacy
+| `A129` | Town hall
+| `F307` | Library
+| `C107 C108 C109` | Nursery / primary schools
+| `C201`, `C301` | Middle school, high school
+| `E107 E108 E109` | Train stations
+
+The file is large, so filter it as you read it and keep only what you need.
+
+### 3.2. Problem
+
+In this milestone, an AED can only be installed at a BPE candidate site. As in milestone 2, the existing AEDs are ignored: no site is equipped at the start.
+
+> Given the population cells, a set of candidate sites that can host an AED and a parameter X, find the smallest set of candidate sites to equip such that every cell is within X minutes' walk of an equipped site.
+
+A cell that contains an equipped site is covered.
+
+A cell that no candidate site reaches within X minutes can never be covered: detect such cells and report them.
+
+### 3.3. Required work
+
+Compared with milestone 2, the graph changes: the decision vertices are now the BPE candidate sites, no longer the cells.
+
+- A reduction to Dominating Set with the cells as the points to cover and the candidate sites as the possible locations.
+- Your algorithms from milestone 2 (brute force, Branch-and-Bound, progressive algorithm) adapted to this graph.
+- At least 2 new approximate algorithms (approximate = a polynomial-time algorithm that does not guarantee an optimal solution, but a "not too bad" one). The goal is to find solutions of quality comparable to those of milestone 2, but much faster. For each new algorithm, justify your intuition and explain how it works.
+- Performance tests with all your algorithms (unless the running time is prohibitive, in which case say so) on areas of increasing size (for example neighborhood, municipality, metropolitan area) and for several values of X. Show with plots the running time and the number of AEDs in each solution.
+- In the database, each cell comes with a number of inhabitants. Solve a budgeted version of the problem, which becomes:
+
+  > Given the population cells, a set of candidate sites that can host an AED, a parameter X and a budget k, find a set of at most k candidate sites to equip such that the total population of the cells within X minutes' walk of an equipped site is maximized.
+
+  Can the previous algorithms be adapted to this version? If so, how? If not, why not? Evaluate your previous algorithms and your adapted algorithms on this budgeted problem, and show with plots the running time and the population covered by each solution as k varies.
+
+### 3.4. Bonus
+
+Other bonus variants or analyses are welcome.
+
+### 3.5. Final presentation
+
+No report is required for this milestone. However, make sure you send me the code by January 6, 2027 at 23h59.
+Prepare slides for your final presentation covering milestone 3. The presentation lasts only 10 minutes. Present your design choices, your algorithms and your results. Spend at least 3 minutes on the budgeted version of the problem. Start the presentation with a very quick demo of the code.
+The presentation is followed by 10 minutes of questions.
 
 </div>
 
