@@ -201,7 +201,7 @@ does_not_need_title: true
   <li><strong>J. Gregory Pauloski</strong> <span class="people-aff">University of Chicago</span><br />TaPS, a task-based library for evaluating execution environments (best paper, eScience'24).</li>
   <li><strong>Dante D. Sanchez-Gallegos</strong> <span class="people-aff">Universidad Carlos III de Madrid</span><br />Wide-area data distribution over heterogeneous storage with erasure coding (CCGrid'25).</li>
   <li><strong>Shu Shi</strong> <span class="people-aff">University of Chicago</span><br />Multi-LLM serving for HPC: placement and reuse of models already loaded in GPU memory.</li>
-  <li><strong>Haibin Lai</strong> <span class="people-aff">Southern University of Science and Technology</span><br />Task-based parallelism for LLM inference on multi-socket many-core systems.</li>
+  <li><strong>Haibin Lai</strong> <span class="people-aff">Southern University of Science and Technology</span><br />Task-based parallelism for LLM inference on multi-socket many-core systems (SC'25 poster).</li>
   <li><strong>Lucas Cruz</strong> <span class="people-aff">National Laboratory for Scientific Computing (LNCC)</span><br />Identifying AI applications on the Santos Dumont supercomputer through feature clustering.</li>
 </ul>
 
@@ -218,7 +218,7 @@ does_not_need_title: true
 
 <h3 class="sub-heading">Engineers</h3>
 <ul class="people-list">
-  <li><strong>Abdraman Mahamat</strong><br />Cross-system prediction of file stripe count to improve I/O performance and data placement.</li>
+  <li><strong>Abdraman Mahamat</strong> <span class="people-aff">Inria</span><br />Cross-system prediction of file stripe count to improve I/O performance and data placement.</li>
 </ul>
 
 <h2 id="service" class="section-heading">Service</h2>
@@ -262,7 +262,9 @@ does_not_need_title: true
   <div class="service-card">
     <h3 class="sub-heading">Outreach</h3>
     <ul>
+      <li><strong>ENS Rennes visit to Inria Bordeaux</strong>: organizing a visit for ENS Rennes students, January 2027</li>
       <li><strong>Scientific Circuit 2026</strong>: talks on research careers and an activity on artificial intelligence in remote schools of Nouvelle-Aquitaine, with Inria, CNRS and the Rectorat</li>
+      <li><strong>My Thesis in 180 Seconds</strong>: took part in the competition to present my PhD research to a general audience</li>
     </ul>
   </div>
 </div>
@@ -273,7 +275,8 @@ does_not_need_title: true
   <li>
     <span class="award-year">2026</span>
     <div>
-      <strong>SIGHPC Early Career Professionals Travel Grant</strong> <span class="award-amount">$1,600 + registration</span>
+      <strong>SIGHPC Early Career Professionals Travel Grant</strong> <span class="award-amount">$1,600 + registration</span><br />
+      Travel grant to attend SC26.
     </div>
   </li>
   <li>

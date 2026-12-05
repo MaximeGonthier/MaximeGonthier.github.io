@@ -53,7 +53,7 @@ does_not_need_title: true
       </svg>
     </h1>
     <p class="hero-bio">
-      I'm a post-doctoral fellow at <a href="https://www.inria.fr/en/inria-centre-university-bordeaux">Inria Bordeaux</a>, in the <a href="https://team.inria.fr/tadaam/">TADAAM</a> team, where I work on scheduling, data locality, GPUs and energy-aware computing.
+      I'm a post-doctoral fellow at <a href="https://www.inria.fr/en/inria-centre-university-bordeaux">Inria Bordeaux</a>, in the <a href="https://team.inria.fr/tadaam/">TADAAM</a> team, where I work on I/O for HPC systems, scheduling, data locality, GPUs and energy-aware computing.
       My goal is to make <strong>HPC systems and Cloud computing</strong> run fast and green, while using fewer computing resources.
     </p>
 

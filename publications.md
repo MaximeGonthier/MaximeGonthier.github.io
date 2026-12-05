@@ -14,6 +14,7 @@ does_not_need_title: true
   <a href="#workshops">Workshops</a>
   <a href="#national">National conferences</a>
   <a href="#posters">Posters</a>
+  <a href="#thesis">PhD thesis</a>
   <a href="#reports">Preprints &amp; reports</a>
 </nav>
 
@@ -66,7 +67,7 @@ does_not_need_title: true
     <p class="pub-title">Icicle: Scalable Metadata Indexing and Real-Time Monitoring for HPC File Systems</p>
     <p class="pub-authors">Haochen Pan, Ryan Chard, Song Young Oh, <strong>Maxime Gonthier</strong>, Valerie Hayot-Sasson, Geoffrey Lentner, Joe Bottigliero, Rachana Ananthakrishnan, Kyle Chard, Ian Foster</p>
     <p class="pub-venue">ISC High Performance, 2026</p>
-    <div class="pub-links"><a href="https://arxiv.org/abs/2604.10295" target="_blank" rel="noopener">arXiv</a></div>
+    <div class="pub-links"><a href="https://ieeexplore.ieee.org/document/11520501" target="_blank" rel="noopener">IEEE Xplore</a></div>
   </li>
 
   <li class="pub-item">
@@ -245,6 +246,17 @@ does_not_need_title: true
   </li>
 </ol>
 
+<h2 id="thesis" class="section-heading">PhD thesis</h2>
+
+<ol class="pub-list">
+  <li class="pub-item">
+    <p class="pub-title">Scheduling Under Memory Constraint in Task-based Runtime Systems</p>
+    <p class="pub-authors"><strong>Maxime Gonthier</strong></p>
+    <p class="pub-venue">PhD thesis, École normale supérieure de Lyon, 2023</p>
+    <div class="pub-links"><a href="https://theses.hal.science/tel-04260094" target="_blank" rel="noopener">HAL</a></div>
+  </li>
+</ol>
+
 <h2 id="reports" class="section-heading">Preprints &amp; research reports</h2>
 
 <ol class="pub-list">
@@ -263,23 +275,23 @@ does_not_need_title: true
   </li>
 
   <li class="pub-item">
-    <p class="pub-title">Locality-aware batch scheduling of I/O intensive workloads</p>
-    <p class="pub-authors"><strong>Maxime Gonthier</strong>, Loris Marchal, Samuel Thibault, Elisabeth Larsson, Carl Nettelblad</p>
-    <p class="pub-venue">Research report, extended version of the APDCM paper, 2023</p>
-    <div class="pub-links"><a href="https://inria.hal.science/hal-03993118v1/document" target="_blank" rel="noopener">HAL</a></div>
+    <p class="pub-title">A generic scheduler to foster data locality for GPU and out-of-core task-based applications</p>
+    <p class="pub-authors"><strong>Maxime Gonthier</strong>, Samuel Thibault, Loris Marchal</p>
+    <p class="pub-venue">Research report, 2024</p>
+    <div class="pub-links"><a href="https://inria.hal.science/hal-04146714v1/document" target="_blank" rel="noopener">HAL</a></div>
   </li>
 
   <li class="pub-item">
-    <p class="pub-title">A generic scheduler to foster data locality for GPU and out-of-core task-based applications</p>
-    <p class="pub-authors"><strong>Maxime Gonthier</strong>, Samuel Thibault, Loris Marchal</p>
-    <p class="pub-venue">Research report, 2023</p>
-    <div class="pub-links"><a href="https://inria.hal.science/hal-04146714v1/document" target="_blank" rel="noopener">HAL</a></div>
+    <p class="pub-title">Locality-aware batch scheduling of I/O intensive workloads</p>
+    <p class="pub-authors"><strong>Maxime Gonthier</strong>, Loris Marchal, Samuel Thibault, Elisabeth Larsson, Carl Nettelblad</p>
+    <p class="pub-venue">Research report, extended version of the APDCM paper, 2022</p>
+    <div class="pub-links"><a href="https://inria.hal.science/hal-03993118v1/document" target="_blank" rel="noopener">HAL</a></div>
   </li>
 
   <li class="pub-item">
     <p class="pub-title">Locality-Aware Scheduling of Independent Tasks for Runtime Systems</p>
     <p class="pub-authors"><strong>Maxime Gonthier</strong>, Loris Marchal, Samuel Thibault</p>
-    <p class="pub-venue">Research report, 2022</p>
+    <p class="pub-venue">Research report, 2021</p>
     <div class="pub-links"><a href="https://inria.hal.science/hal-03144290v7/document" target="_blank" rel="noopener">HAL</a></div>
   </li>
 </ol>
