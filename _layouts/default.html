@@ -35,7 +35,7 @@
       <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
     <![endif]-->
 
-    <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
+    <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css?v={{ site.time | date: '%s' }}" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
     <style type="text/css">
     /* Typography only — all colours live in style.scss so the theme toggle
@@ -84,7 +84,7 @@
             <a href="{{ site.baseurl }}/travel"><b>Travel</b></a>
             <a href="{{ site.baseurl }}/supercomputer" class="nav-icon" title="My Supercomputer" aria-label="My Supercomputer">
               <!-- a server rack: three drawers, each with a slot and a status light -->
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false">
                 <rect x="4" y="2" width="16" height="20" rx="2"/>
                 <path d="M4 8.7h16M4 15.3h16"/>
                 <path d="M7.5 5.35h5M7.5 12h5M7.5 18.65h5"/>
