@@ -257,16 +257,6 @@ img {
   letter-spacing: 1px;
 }
 
-.site-description {
-  margin: -5px 0 0 0;
-  color: var(--muted);
-  font-size: 17px;
-
-  @include mobile {
-    margin: 3px 0;
-  }
-}
-
 nav {
   float: right;
   margin-top: 23px; // @TODO: Vertically middle align
@@ -292,6 +282,23 @@ nav {
     @include mobile {
       margin: 0 10px;
       color: var(--accent);
+    }
+  }
+
+  // Icon-only links (the supercomputer game), drawn in the link colour
+  .nav-icon svg {
+    width: 23px;
+    height: 23px;
+    vertical-align: -4px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    circle {
+      fill: currentColor;
+      stroke: none;
     }
   }
 }
@@ -626,30 +633,17 @@ footer {
 
 
 /*********************/
-/* HERO + INTERACTIVE GPU */
+/* HERO              */
 /*********************/
 
-/* Intro on the left, the compute-cluster game on the right half of the page */
+/* Greeting, bio, keywords and links at the top of the home page */
 .hero {
   margin: 10px 0 40px;
   text-align: left;
-  display: flex;
-  align-items: flex-start;
-  gap: 30px;
-
-  /* Two half-width columns need real room; below that the game goes under the intro. */
-  @media screen and (max-width: 900px) {
-    display: block;
-  }
 
   @include mobile {
     text-align: center;
   }
-}
-
-.hero-text {
-  flex: 1 1 52%;
-  min-width: 0;
 }
 
 .hero-avatar {
@@ -667,87 +661,95 @@ footer {
   margin: 0 0 10px;
   line-height: 1.2;
 
-  .desk-guy {
-    display: inline-block;
-    vertical-align: -0.4em;
-    height: 1.7em;
-    width: auto;
-    margin-left: 4px;
-    cursor: pointer;
-    overflow: visible;
-  }
-
-  // On phones the heading wraps, so the tall inline figure would spill onto the
-  // lines above/below. Give the line more room and trim the figure's overhang.
   @include mobile {
     font-size: 30px;
-    line-height: 1.5;
     margin-bottom: 16px;
-
-    .desk-guy {
-      height: 1.35em;
-      vertical-align: -0.28em;
-    }
   }
-}
-
-/* Idle desk guy: typing hands + flickering screen */
-.desk-guy #arms {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: guy-type 0.34s ease-in-out infinite alternate;
-}
-.desk-guy #screen {
-  animation: guy-screen 1.8s ease-in-out infinite;
-}
-
-@keyframes guy-type {
-  from { transform: translateY(0); }
-  to   { transform: translateY(1.4px); }
-}
-@keyframes guy-screen {
-  0%, 100% { fill: #22d3ee; opacity: 1; }
-  45%      { fill: #38bdf8; opacity: 0.78; }
-  70%      { fill: #a855f7; opacity: 0.9; }
-}
-
-/* Clicked once: he's upset — frown, angry brow, spark, and a shake */
-.desk-guy.upset #mouthNormal { display: none; }
-.desk-guy.upset #mouthFrown  { display: inline; }
-.desk-guy.upset #browUpset,
-.desk-guy.upset #anger        { opacity: 1; }
-.desk-guy.upset #guy {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: guy-shake 0.32s ease-in-out 3;
-}
-
-@keyframes guy-shake {
-  0%, 100% { transform: translateX(0) rotate(0deg); }
-  25%      { transform: translateX(-1.5px) rotate(-2.5deg); }
-  75%      { transform: translateX(1.5px) rotate(2.5deg); }
-}
-
-/* Clicked enough: he stands up and walks off to the right */
-.desk-guy.leaving #arms   { animation: none; }
-.desk-guy.leaving #guy {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: guy-leave 1.5s ease-in forwards;
-}
-
-@keyframes guy-leave {
-  0%   { transform: translate(0, 0); }
-  18%  { transform: translate(0, -5px); }         /* pushes the chair back / stands */
-  32%  { transform: translate(3px, -6px) rotate(1deg); }
-  100% { transform: translate(64px, -6px) rotate(2deg); opacity: 0; }
 }
 
 .hero-bio {
   font-size: 18px;
   line-height: 1.6;
   margin: 0 0 18px;
-  max-width: 34em;
+}
+
+/* HPC conference deadlines: a box under the round links. The main link is
+   stretched over the whole box; the GitHub link is lifted above it. */
+.hpc-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 26px 0 0;
+  padding: 16px 20px;
+  text-align: left;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-left-width: 4px;
+  border-radius: 10px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px var(--shadow);
+  }
+
+  &:hover .hpc-card-arrow { transform: translateX(4px); }
+
+  &:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover { transform: none; }
+  }
+}
+
+.hpc-card-icon {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hpc-card-text {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--heading);
+}
+
+.hpc-card-link {
+  font-weight: 700;
+
+  &:focus { outline: none; } // the box shows the focus ring instead
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+}
+
+.hpc-card-source {
+  position: relative;
+  z-index: 1;
+}
+
+.hpc-card-arrow {
+  flex: 0 0 auto;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--accent);
+  transition: transform 0.15s ease;
 }
 
 .hero-socials {
@@ -794,6 +796,9 @@ footer {
     justify-content: center;
   }
 
+  // display: flex above would otherwise override the hidden attribute
+  &[hidden] { display: none; }
+
   #visitorCountNumber {
     font-weight: 700;
     color: var(--heading);
@@ -806,16 +811,13 @@ footer {
   }
 }
 
-/* Compute-cluster game: the right-hand half of the hero */
-.hero-lab {
-  flex: 1 1 48%;
-  min-width: 0;
-  margin: 0;
-  text-align: center;
+/*********************/
+/* SUPERCOMPUTER GAME */
+/*********************/
 
-  @media screen and (max-width: 900px) {
-    margin: 34px 0 0;
-  }
+/* The compute-cluster game, on its own page, across the full page width */
+.lab-game {
+  text-align: center;
 }
 
 /* Hidden sprite holding the gradients every machine shares */
@@ -905,9 +907,52 @@ footer {
   color: #8b93a3;
 }
 
+/* Room heat: a bar that runs cyan to red, the value, and what one round adds */
+.chassis-heat {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #6f7787;
+
+  #heatValue {
+    min-width: 3.2em;
+    color: #8b93a3;
+  }
+}
+
+.heat-bar {
+  --bar-w: 120px;
+  position: relative;
+  width: var(--bar-w);
+  height: 7px;
+  border-radius: 4px;
+  background: #11141a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+// The gradient spans the whole bar, so the fill's tip shows how hot it is.
+.heat-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #22d3ee, #facc15 55%, #f97316 78%, #ef4444) 0 0 / var(--bar-w) 100%;
+  transition: width 0.2s linear;
+}
+
+.heat-round {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
 /* How much of the machine room's footprint is in use */
 .chassis-meter {
-  margin-left: auto;
+  margin-left: 16px;
   font-family: "SFMono-Regular", Menlo, Consolas, monospace;
   font-size: 10px;
   letter-spacing: 1px;
@@ -924,6 +969,14 @@ footer {
   border-radius: 2px;
   background: repeating-linear-gradient(90deg, #11141a 0 2px, transparent 2px 6px);
   opacity: 0.85;
+}
+
+// Phones: the header keeps the heat and the rack, nothing else
+@include mobile {
+  .chassis-label,
+  .chassis-vents,
+  .heat-round { display: none; }
+  .heat-bar { --bar-w: 70px; }
 }
 
 /* Two columns inside the chassis: the machine room, and the shop down the side */
@@ -977,9 +1030,9 @@ footer {
   align-content: flex-end;
   gap: 8px 9px;
   min-height: 84px;
-  /* Capped so a big cluster scrolls inside the chassis instead of stretching
-     the hero column past the intro next to it. */
-  max-height: 210px;
+  /* Stretches to the shop's height; a very full room on a phone scrolls inside
+     the chassis instead of making it endless. */
+  max-height: 460px;
   overflow-y: auto;
   padding-bottom: 2px;
 }
@@ -1027,7 +1080,8 @@ footer {
 .machine-art {
   display: block;
   width: auto;
-  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.4));
+  // --heat-blur and --heat-glow grow with the room's heat (set by gpu.js)
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 var(--heat-blur, 0px) var(--heat-glow, transparent));
 }
 
 .machine--cpu     .machine-art { height: 40px; }
@@ -1048,7 +1102,36 @@ footer {
 
 /* Working: everything glows a little harder */
 .machine.computing .machine-art {
-  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 12px rgba(168, 85, 247, 0.7));
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 12px rgba(168, 85, 247, 0.7)) drop-shadow(0 0 var(--heat-blur, 0px) var(--heat-glow, transparent));
+}
+
+/* Overheated: the chassis pulses red, the machines go dull and red-hot, and
+   their fans and lights stop until the room has cooled down. */
+.lab-chassis.overheated {
+  border-color: #ef4444;
+  animation: overheat-pulse 1.1s ease-in-out infinite;
+
+  .chassis-heat,
+  .chassis-heat #heatValue { color: #f87171; }
+  .chassis-leds i { color: #ef4444; background: #ef4444; }
+
+  .machine-art {
+    filter: saturate(0.45) brightness(0.8) drop-shadow(0 0 10px rgba(239, 68, 68, 0.9));
+  }
+
+  .gpu .fan,
+  .node .mini-blades { animation-play-state: paused; }
+}
+
+@keyframes overheat-pulse {
+  0%, 100% {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 0 36px rgba(0, 0, 0, 0.55),
+                0 0 0 rgba(239, 68, 68, 0), 0 14px 34px rgba(0, 0, 0, 0.28);
+  }
+  50% {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 0 36px rgba(127, 29, 29, 0.6),
+                0 0 26px rgba(239, 68, 68, 0.45), 0 14px 34px rgba(0, 0, 0, 0.28);
+  }
 }
 
 /* CPU: the die traces light up while it works */
@@ -1138,6 +1221,16 @@ footer {
   font-size: 11px;
   color: #8b93a3;
   margin-top: 1px;
+}
+
+/* Cooling: bought like hardware, but an upgrade, so it gets an icy accent */
+.shop-item--cooling {
+  .shop-made { color: #7dd3fc; }
+
+  &:hover:not(:disabled) {
+    border-color: #7dd3fc;
+    box-shadow: 0 4px 14px rgba(125, 211, 252, 0.22);
+  }
 }
 
 /* Nodes and cabinets aren't bought, they're built out of parts you own */
@@ -1268,6 +1361,13 @@ footer {
   transition: box-shadow 100ms ease-in-out;
 
   &:hover { box-shadow: 0 0 15px var(--shadow); }
+
+  // Compute is off while the machine room is overheated
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
 }
 
 /* Same shape as the Compute button, but muted — it's the destructive one */
@@ -1346,15 +1446,6 @@ footer {
   }
 }
 
-.gpu-caption {
-  margin: 10px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .gpu .fan,
   .node .mini-blades,
@@ -1365,8 +1456,7 @@ footer {
   .machine.just-bought,
   .task-core,
   .chassis-leds i,
-  .desk-guy #arms,
-  .desk-guy #screen { animation: none; }
+  .lab-chassis.overheated { animation: none; }
 }
 
 /*****************/
@@ -2122,6 +2212,117 @@ a.footnote {
   .pub-image {
     background: #fff;
     border-radius: 6px;
+  }
+}
+
+/******************/
+/* TUTORIALS PAGE */
+/******************/
+
+.tutorial-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.tutorial-item {
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+
+  p { margin: 0; }
+}
+
+.tutorial-name {
+  font-size: 20.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.tutorial-meta {
+  margin-top: 2px !important;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.tutorial-what {
+  margin-top: 8px !important;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+/* One tutorial: Markdown with shell commands. Bootstrap's grey <pre> and pink
+   <code> ignore the theme, so both are re-pointed at the theme variables. */
+.tutorial-page {
+  text-align: left;
+
+  .tutorial-back {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+
+  h2 {
+    margin: 40px 0 14px;
+    padding-bottom: 8px;
+    font-size: 26px;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  h3 {
+    margin: 28px 0 10px;
+    font-size: 20px;
+  }
+
+  code {
+    font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 88%;
+    padding: 1px 5px;
+    color: var(--heading);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  // kramdown may wrap the <pre> in div.highlight, which _highlights.scss boxes too
+  div.highlight {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  pre,
+  pre.highlight {
+    margin: 10px 0 20px;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: none;
+    white-space: pre;
+    word-break: normal;
+    word-wrap: normal;
+    overflow-x: auto;
+
+    code {
+      padding: 0;
+      font-size: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+    }
   }
 }
 

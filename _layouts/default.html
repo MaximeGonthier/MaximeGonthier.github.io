@@ -70,7 +70,6 @@
 
           <div class="site-info">
             <h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>
-            <p class="site-description" style="margin-top: 0px"><a style="color:#A00" href="{{ site.baseurl }}/">{{ site.description }}</a></p>
           </div>
 
           <nav>
@@ -80,8 +79,20 @@
             <a href="{{ site.baseurl }}/publications"><b>Publications</b></a>
             <a href="{{ site.baseurl }}/resume"><b>Resume</b></a>
             <a href="{{ site.baseurl }}/teaching"><b>Ongoing teaching</b></a>
+            <a href="{{ site.baseurl }}/tutorials"><b>Tutorials</b></a>
             <a href="{{ site.baseurl }}/personal"><b>Personal</b></a>
             <a href="{{ site.baseurl }}/travel"><b>Travel</b></a>
+            <a href="{{ site.baseurl }}/supercomputer" class="nav-icon" title="My Supercomputer" aria-label="My Supercomputer">
+              <!-- a server rack: three drawers, each with a slot and a status light -->
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="4" y="2" width="16" height="20" rx="2"/>
+                <path d="M4 8.7h16M4 15.3h16"/>
+                <path d="M7.5 5.35h5M7.5 12h5M7.5 18.65h5"/>
+                <circle cx="16.3" cy="5.35" r="1.1"/>
+                <circle cx="16.3" cy="12" r="1.1"/>
+                <circle cx="16.3" cy="18.65" r="1.1"/>
+              </svg>
+            </a>
             <button type="button" class="theme-toggle" id="themeToggle" title="Switch between light and dark mode" aria-label="Switch between light and dark mode">
               <span class="theme-toggle-dark" aria-hidden="true">&#9789;</span>
               <span class="theme-toggle-light" aria-hidden="true">&#9788;</span>

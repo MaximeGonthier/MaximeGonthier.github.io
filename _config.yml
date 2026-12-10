@@ -50,6 +50,11 @@ footer-links:
 # You can find your shortname on the Settings page of your Disqus account
 #~ disqus: https-juliagusak-github-io
 
+# GoatCounter account code (https://CODE.goatcounter.com): counts every page and
+# feeds the visitor count on the home page. Same account as the HPC-conferences
+# and howmuchcaffeine pages, each counted under its own path.
+goatcounter: maximegonthier
+
 # Your website URL (e.g. http://barryclark.github.io or http://www.barryclark.co)
 # Used for Sitemap.xml and your RSS feed
 url: https://maximegonthier.github.io

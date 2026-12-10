@@ -8,50 +8,7 @@ does_not_need_title: true
 <section class="hero">
   <div class="hero-text">
     <!-- <img class="hero-avatar" src="/assets/projects/maxime.png" alt="Maxime Gonthier" /> -->
-    <h1 class="hero-greeting">Hi, I'm Maxime!
-      <svg class="desk-guy" id="deskGuy" viewBox="0 0 116 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A small person typing at a desk. Try clicking on him.">
-        <title>Psst… try clicking on me.</title>
-        <!-- chair -->
-        <rect x="98" y="42" width="6" height="24" rx="2" fill="#5b6172"/>
-        <!-- monitor -->
-        <rect x="6" y="24" width="38" height="30" rx="3" fill="#2b2f3a" stroke="#171a21" stroke-width="1"/>
-        <rect id="screen" x="9" y="27" width="32" height="24" rx="1.5" fill="#22d3ee"/>
-        <rect x="23" y="54" width="4" height="8" fill="#444b57"/>
-        <rect x="16" y="61" width="18" height="3" rx="1" fill="#444b57"/>
-        <!-- desk -->
-        <rect x="0" y="64" width="116" height="7" rx="2" fill="#9b7653"/>
-        <rect x="0" y="70" width="116" height="2" fill="#7c5c3f"/>
-        <!-- keyboard -->
-        <rect x="48" y="60" width="30" height="4" rx="1" fill="#3a3f4b"/>
-        <g stroke="#565d6b" stroke-width="0.8">
-          <line x1="52" y1="61" x2="52" y2="63"/>
-          <line x1="58" y1="61" x2="58" y2="63"/>
-          <line x1="64" y1="61" x2="64" y2="63"/>
-          <line x1="70" y1="61" x2="70" y2="63"/>
-        </g>
-        <!-- the guy (this whole group stands up and leaves) -->
-        <g id="guy">
-          <path d="M76 41 C 70 42 67 49 68 57 L 68 64 L 90 64 L 90 47 C 90 42 83 40 76 41 Z" fill="#a855f7"/>
-          <circle cx="74" cy="30" r="9" fill="#f1c8a0"/>
-          <path d="M65 30 A 9 9 0 0 0 83 30 Z" fill="#3b2b1d"/>
-          <circle id="face" cx="68" cy="32" r="1.4" fill="#23303a"/>
-          <line id="browUpset" x1="65" y1="29.5" x2="70" y2="31.2" stroke="#23303a" stroke-width="1.4" stroke-linecap="round" opacity="0"/>
-          <path id="mouthNormal" d="M64.5 35.5 L 69 35.5" stroke="#9b6a4a" stroke-width="1.2" stroke-linecap="round" fill="none"/>
-          <path id="mouthFrown" d="M64.5 36.5 Q 66.7 34.3 69 36.5" stroke="#9b6a4a" stroke-width="1.2" stroke-linecap="round" fill="none" style="display:none"/>
-          <g id="anger" opacity="0" stroke="#e53935" stroke-width="1.4" stroke-linecap="round">
-            <line x1="57.5" y1="20" x2="61" y2="23.5"/>
-            <line x1="61" y1="20" x2="57.5" y2="23.5"/>
-            <line x1="59.3" y1="18.3" x2="59.3" y2="25.2"/>
-          </g>
-          <g id="arms">
-            <path d="M84 48 C 74 50 64 55 57 61" fill="none" stroke="#7c3aad" stroke-width="4" stroke-linecap="round"/>
-            <path d="M82 50 C 72 53 62 58 55 61" fill="none" stroke="#a855f7" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="57" cy="61" r="2.2" fill="#f1c8a0"/>
-            <circle cx="55" cy="61" r="2.2" fill="#f1c8a0"/>
-          </g>
-        </g>
-      </svg>
-    </h1>
+    <h1 class="hero-greeting">Hi, I'm Maxime!</h1>
     <p class="hero-bio">
       I'm a post-doctoral fellow at <a href="https://www.inria.fr/en/inria-centre-university-bordeaux">Inria Bordeaux</a>, in the <a href="https://team.inria.fr/tadaam/">TADAAM</a> team, where I work on I/O for HPC systems, scheduling, data locality, GPUs and energy-aware computing.
       My goal is to make <strong>HPC systems and Cloud computing</strong> run fast and green, while using fewer computing resources.
@@ -76,313 +33,22 @@ does_not_need_title: true
       <a href="https://scholar.google.com/citations?user=Y-BmF8gAAAAJ" title="Google Scholar" aria-label="Google Scholar"><img class="hero-social-img" src="/assets/about/googlescholar_icon.svg" alt="Google Scholar" /></a>
       <a href="mailto:maxjp.gr@gmail.com" title="Email" aria-label="Email"><i class="svg-icon email"></i></a>
     </div>
-    <p class="visitor-count" id="visitorCount" aria-live="polite">
+    <p class="visitor-count" id="visitorCount" aria-live="polite" hidden>
       <span class="visitor-eye" aria-hidden="true">&#128065;</span>
-      <span id="visitorCountNumber">&hellip;</span> visitors
+      <span id="visitorCountNumber"></span> <span id="visitorCountLabel">visitors</span>
     </p>
-  </div>
-
-  <div class="hero-lab">
-    <div class="lab-chassis" id="gpuPlayground">
-      <div class="chassis-bar" aria-hidden="true">
-        <span class="chassis-leds"><i></i><i></i><i></i></span>
-        <span class="chassis-label">My Supercomputer</span>
-        <span class="chassis-meter">rack <span id="rackMeter">1/24</span></span>
-        <span class="chassis-vents"></span>
-      </div>
-
-      <div class="lab-body">
-        <div class="lab-active">
-          <div class="active-zone" id="activeZone"></div>
-        </div>
-
-        <aside class="lab-shop">
-          <h2 class="lab-heading">Shop</h2>
-          <div id="gpuShop"></div>
-        </aside>
-      </div>
-
-      <div class="task-layer" id="taskLayer" aria-hidden="true"></div>
+    <!-- The whole box opens the deadlines (stretched link); the GitHub link sits above it. -->
+    <div class="hpc-card">
+      <svg class="hpc-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="3" y="5" width="18" height="16" rx="2.5"/>
+        <path d="M3 10h18M8 3v4M16 3v4"/>
+        <path d="M8 14.5h3M8 17.5h6"/>
+      </svg>
+      <p class="hpc-card-text">I maintain a list of <a class="hpc-card-link" href="https://maximegonthier.github.io/HPC-conferences/">HPC conference deadlines</a>, updated every day (<a class="hpc-card-source" href="https://github.com/MaximeGonthier/HPC-conferences">source on GitHub</a>).</p>
+      <span class="hpc-card-arrow" aria-hidden="true">&rarr;</span>
     </div>
-
-    <div class="gpu-hud">
-      <button type="button" class="gpu-btn" id="feedBtn">Compute \o/</button>
-      <span class="gpu-stat">
-        <span id="taskBalance">0</span> tasks &middot; <span id="taskTotal">0</span> computed
-      </span>
-      <button type="button" class="gpu-btn gpu-btn--ghost" id="resetBtn">Reset</button>
-    </div>
-    <p class="gpu-caption">Hit compute to earn tasks, buy CPUs and GPUs, then assemble them into nodes and cabinets to fit more compute in the rack.</p>
   </div>
-
 </section>
-
-<!-- Gradients shared by every machine (kept in one place so cloned machines don't duplicate ids). -->
-<svg class="lab-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="shroud" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2b2f3a"/>
-      <stop offset="0.5" stop-color="#20242e"/>
-      <stop offset="1" stop-color="#15181f"/>
-    </linearGradient>
-    <linearGradient id="rgb" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#22d3ee"/>
-      <stop offset="0.5" stop-color="#a855f7"/>
-      <stop offset="1" stop-color="#f472b6"/>
-    </linearGradient>
-    <radialGradient id="hub" cx="0.5" cy="0.4" r="0.6">
-      <stop offset="0" stop-color="#5b6172"/>
-      <stop offset="1" stop-color="#23262f"/>
-    </radialGradient>
-    <linearGradient id="chipBody" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#39404f"/>
-      <stop offset="1" stop-color="#1c202a"/>
-    </linearGradient>
-    <linearGradient id="cabinet" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#2b313d"/>
-      <stop offset="0.55" stop-color="#1b1f28"/>
-      <stop offset="1" stop-color="#12151b"/>
-    </linearGradient>
-  </defs>
-</svg>
-
-<!-- Machine artwork; gpu.js clones these into the active zone as they're bought. -->
-<template id="tpl-cpu">
-  <svg class="machine-art cpu" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CPU">
-    <g fill="#d4af37">
-      <rect x="26" y="6" width="5" height="10" rx="1"/>
-      <rect x="40" y="6" width="5" height="10" rx="1"/>
-      <rect x="54" y="6" width="5" height="10" rx="1"/>
-      <rect x="68" y="6" width="5" height="10" rx="1"/>
-      <rect x="26" y="84" width="5" height="10" rx="1"/>
-      <rect x="40" y="84" width="5" height="10" rx="1"/>
-      <rect x="54" y="84" width="5" height="10" rx="1"/>
-      <rect x="68" y="84" width="5" height="10" rx="1"/>
-      <rect x="6" y="26" width="10" height="5" rx="1"/>
-      <rect x="6" y="40" width="10" height="5" rx="1"/>
-      <rect x="6" y="54" width="10" height="5" rx="1"/>
-      <rect x="6" y="68" width="10" height="5" rx="1"/>
-      <rect x="84" y="26" width="10" height="5" rx="1"/>
-      <rect x="84" y="40" width="10" height="5" rx="1"/>
-      <rect x="84" y="54" width="10" height="5" rx="1"/>
-      <rect x="84" y="68" width="10" height="5" rx="1"/>
-    </g>
-    <rect x="14" y="14" width="72" height="72" rx="7" fill="url(#chipBody)" stroke="#4a5060" stroke-width="1.5"/>
-    <rect x="27" y="27" width="46" height="46" rx="3" fill="#151922" stroke="#525a6b"/>
-    <!-- die traces -->
-    <g class="die-trace" stroke="#22d3ee" stroke-width="1.6" opacity="0.55">
-      <line x1="34" y1="38" x2="66" y2="38"/>
-      <line x1="34" y1="50" x2="58" y2="50"/>
-      <line x1="34" y1="62" x2="66" y2="62"/>
-    </g>
-    <circle cx="21" cy="21" r="2.4" fill="#5b6172"/>
-  </svg>
-</template>
-
-<template id="tpl-gpu">
-  <svg class="machine-art gpu" viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GPU">
-    <!-- PCB + PCIe connector -->
-    <rect x="24" y="150" width="300" height="40" rx="4" fill="#0e3b2e"/>
-    <g fill="#d4af37">
-      <rect x="40" y="184" width="14" height="14"/>
-      <rect x="60" y="184" width="14" height="14"/>
-      <rect x="80" y="184" width="14" height="14"/>
-      <rect x="100" y="184" width="14" height="14"/>
-      <rect x="130" y="184" width="40" height="14"/>
-      <rect x="186" y="184" width="60" height="14"/>
-    </g>
-
-    <!-- Shroud -->
-    <rect x="20" y="28" width="320" height="128" rx="12" fill="url(#shroud)" stroke="#3a3f4b" stroke-width="1.5"/>
-    <!-- RGB accent strip -->
-    <rect class="rgb-strip" x="26" y="32" width="308" height="7" rx="3.5" fill="url(#rgb)"/>
-    <!-- Heatsink hint between fans -->
-    <g stroke="#3a3f4b" stroke-width="2" opacity="0.5">
-      <line x1="180" y1="60" x2="180" y2="140"/>
-      <line x1="176" y1="60" x2="176" y2="140"/>
-      <line x1="184" y1="60" x2="184" y2="140"/>
-    </g>
-    <!-- Power connector -->
-    <rect x="296" y="44" width="36" height="14" rx="2" fill="#0d0f13" stroke="#3a3f4b"/>
-
-    <!-- Fan 1 -->
-    <g transform="translate(108,98)">
-      <circle r="50" fill="#14161c" stroke="#2c2f37" stroke-width="2"/>
-      <g class="fan">
-        <circle r="48" fill="none"/>
-        <path class="blade" d="M0,0 C10,-16 30,-18 44,-6 C30,-2 14,4 4,10 C-2,6 -4,2 0,0 Z" transform="rotate(0)"/>
-        <path class="blade" d="M0,0 C10,-16 30,-18 44,-6 C30,-2 14,4 4,10 C-2,6 -4,2 0,0 Z" transform="rotate(51.43)"/>
-        <path class="blade" d="M0,0 C10,-16 30,-18 44,-6 C30,-2 14,4 4,10 C-2,6 -4,2 0,0 Z" transform="rotate(102.86)"/>
-        <path class="blade" d="M0,0 C10,-16 30,-18 44,-6 C30,-2 14,4 4,10 C-2,6 -4,2 0,0 Z" transform="rotate(154.29)"/>
-        <path class="blade" d="M0,0 C10,-16 30,-18 44,-6 C30,-2 14,4 4,10 C-2,6 -4,2 0,0 Z" transform="rotate(205.71)"/>
-        <path class="blade" d="M0,0 C10,-16 30,-18 44,-6 C30,-2 14,4 4,10 C-2,6 -4,2 0,0 Z" transform="rotate(257.14)"/>
-        <path class="blade" d="M0,0 C10,-16 30,-18 44,-6 C30,-2 14,4 4,10 C-2,6 -4,2 0,0 Z" transform="rotate(308.57)"/>
-        <circle r="12" fill="url(#hub)" stroke="#3a3f4b"/>
-      </g>
-    </g>
-
-    <!-- Fan 2 -->
-    <g transform="translate(252,98)">
-      <circle r="50" fill="#14161c" stroke="#2c2f37" stroke-width="2"/>
-      <g class="fan fan-2">
-        <circle r="48" fill="none"/>
-        <path class="blade" d="M0,0 C10,-16 30,-18 44,-6 C30,-2 14,4 4,10 C-2,6 -4,2 0,0 Z" transform="rotate(0)"/>
-        <path class="blade" d="M0,0 C10,-16 30,-18 44,-6 C30,-2 14,4 4,10 C-2,6 -4,2 0,0 Z" transform="rotate(51.43)"/>
-        <path class="blade" d="M0,0 C10,-16 30,-18 44,-6 C30,-2 14,4 4,10 C-2,6 -4,2 0,0 Z" transform="rotate(102.86)"/>
-        <path class="blade" d="M0,0 C10,-16 30,-18 44,-6 C30,-2 14,4 4,10 C-2,6 -4,2 0,0 Z" transform="rotate(154.29)"/>
-        <path class="blade" d="M0,0 C10,-16 30,-18 44,-6 C30,-2 14,4 4,10 C-2,6 -4,2 0,0 Z" transform="rotate(205.71)"/>
-        <path class="blade" d="M0,0 C10,-16 30,-18 44,-6 C30,-2 14,4 4,10 C-2,6 -4,2 0,0 Z" transform="rotate(257.14)"/>
-        <path class="blade" d="M0,0 C10,-16 30,-18 44,-6 C30,-2 14,4 4,10 C-2,6 -4,2 0,0 Z" transform="rotate(308.57)"/>
-        <circle r="12" fill="url(#hub)" stroke="#3a3f4b"/>
-      </g>
-    </g>
-  </svg>
-</template>
-
-<!-- A node is one drawer of a rack, pulled out so you can see its 4 GPUs + 1 CPU. -->
-<template id="tpl-node">
-  <svg class="machine-art node" viewBox="0 0 150 46" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Compute node: 4 GPUs and 1 CPU in a rack drawer">
-    <!-- drawer rails -->
-    <rect x="0" y="8" width="4" height="30" rx="1.5" fill="#2b313d"/>
-    <rect x="146" y="8" width="4" height="30" rx="1.5" fill="#2b313d"/>
-    <!-- drawer chassis + front handle -->
-    <rect x="4" y="3" width="142" height="40" rx="3" fill="url(#cabinet)" stroke="#454c5b" stroke-width="1.2"/>
-    <rect x="7" y="9" width="7" height="28" rx="1.5" fill="#333a47" stroke="#4a5262" stroke-width="0.8"/>
-    <circle class="node-led" cx="10.5" cy="14" r="1.6"/>
-    <circle cx="10.5" cy="19" r="1.6" fill="#2f6b4f"/>
-    <!-- open bay -->
-    <rect x="18" y="7" width="124" height="32" rx="2" fill="#0d1015"/>
-
-    <!-- the 1 CPU -->
-    <g transform="translate(22,14)">
-      <rect width="17" height="17" rx="2" fill="url(#chipBody)" stroke="#4a5060" stroke-width="0.8"/>
-      <rect x="3.5" y="3.5" width="10" height="10" rx="1" fill="#151922" stroke="#525a6b" stroke-width="0.6"/>
-      <g class="die-trace" stroke="#22d3ee" stroke-width="0.8" opacity="0.55">
-        <line x1="5" y1="7" x2="12" y2="7"/>
-        <line x1="5" y1="10.5" x2="10" y2="10.5"/>
-      </g>
-    </g>
-
-    <!-- the 4 GPUs, standing in their slots -->
-    <g transform="translate(46,11)">
-      <rect width="13" height="24" rx="1.5" fill="#20242e" stroke="#3a3f4b" stroke-width="0.8"/>
-      <rect class="rgb-strip" x="1.5" y="2" width="10" height="1.8" rx="0.9" fill="url(#rgb)"/>
-      <g class="mini-fan" transform="translate(6.5,13)">
-        <circle r="4" fill="#14161c" stroke="#2c2f37" stroke-width="0.7"/>
-        <g class="mini-blades">
-          <path d="M0,-3.2 L1.3,0 L0,3.2 L-1.3,0 Z" fill="#4a5060"/>
-          <path d="M-3.2,0 L0,-1.3 L3.2,0 L0,1.3 Z" fill="#4a5060"/>
-        </g>
-        <circle r="1" fill="url(#hub)"/>
-      </g>
-    </g>
-    <g transform="translate(70,11)">
-      <rect width="13" height="24" rx="1.5" fill="#20242e" stroke="#3a3f4b" stroke-width="0.8"/>
-      <rect class="rgb-strip" x="1.5" y="2" width="10" height="1.8" rx="0.9" fill="url(#rgb)"/>
-      <g class="mini-fan" transform="translate(6.5,13)">
-        <circle r="4" fill="#14161c" stroke="#2c2f37" stroke-width="0.7"/>
-        <g class="mini-blades">
-          <path d="M0,-3.2 L1.3,0 L0,3.2 L-1.3,0 Z" fill="#4a5060"/>
-          <path d="M-3.2,0 L0,-1.3 L3.2,0 L0,1.3 Z" fill="#4a5060"/>
-        </g>
-        <circle r="1" fill="url(#hub)"/>
-      </g>
-    </g>
-    <g transform="translate(94,11)">
-      <rect width="13" height="24" rx="1.5" fill="#20242e" stroke="#3a3f4b" stroke-width="0.8"/>
-      <rect class="rgb-strip" x="1.5" y="2" width="10" height="1.8" rx="0.9" fill="url(#rgb)"/>
-      <g class="mini-fan" transform="translate(6.5,13)">
-        <circle r="4" fill="#14161c" stroke="#2c2f37" stroke-width="0.7"/>
-        <g class="mini-blades">
-          <path d="M0,-3.2 L1.3,0 L0,3.2 L-1.3,0 Z" fill="#4a5060"/>
-          <path d="M-3.2,0 L0,-1.3 L3.2,0 L0,1.3 Z" fill="#4a5060"/>
-        </g>
-        <circle r="1" fill="url(#hub)"/>
-      </g>
-    </g>
-    <g transform="translate(118,11)">
-      <rect width="13" height="24" rx="1.5" fill="#20242e" stroke="#3a3f4b" stroke-width="0.8"/>
-      <rect class="rgb-strip" x="1.5" y="2" width="10" height="1.8" rx="0.9" fill="url(#rgb)"/>
-      <g class="mini-fan" transform="translate(6.5,13)">
-        <circle r="4" fill="#14161c" stroke="#2c2f37" stroke-width="0.7"/>
-        <g class="mini-blades">
-          <path d="M0,-3.2 L1.3,0 L0,3.2 L-1.3,0 Z" fill="#4a5060"/>
-          <path d="M-3.2,0 L0,-1.3 L3.2,0 L0,1.3 Z" fill="#4a5060"/>
-        </g>
-        <circle r="1" fill="url(#hub)"/>
-      </g>
-    </g>
-  </svg>
-</template>
-
-<!-- A cabinet is 5 node drawers stacked in a standing rack. -->
-<template id="tpl-cabinet">
-  <svg class="machine-art cabinet" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cabinet holding five compute nodes">
-    <rect x="4" y="4" width="72" height="112" rx="5" fill="url(#cabinet)" stroke="#454c5b" stroke-width="1.5"/>
-    <rect x="10" y="10" width="60" height="100" rx="2" fill="#0d1015"/>
-    <!-- five node drawers, each a squeezed-down echo of the node art -->
-    <g class="cabinet-drawers">
-      <g transform="translate(13,14)">
-        <rect width="54" height="14" rx="1.5" fill="#252b36" stroke="#3d4453"/>
-        <rect x="3" y="3" width="7" height="8" rx="1" fill="#151922" stroke="#3d4453" stroke-width="0.5"/>
-        <g fill="#20242e" stroke="#3a3f4b" stroke-width="0.5">
-          <rect x="14" y="3" width="7" height="8" rx="0.8"/>
-          <rect x="23" y="3" width="7" height="8" rx="0.8"/>
-          <rect x="32" y="3" width="7" height="8" rx="0.8"/>
-          <rect x="41" y="3" width="7" height="8" rx="0.8"/>
-        </g>
-        <circle class="cabinet-led" cx="51" cy="7" r="1.6"/>
-      </g>
-      <g transform="translate(13,32)">
-        <rect width="54" height="14" rx="1.5" fill="#252b36" stroke="#3d4453"/>
-        <rect x="3" y="3" width="7" height="8" rx="1" fill="#151922" stroke="#3d4453" stroke-width="0.5"/>
-        <g fill="#20242e" stroke="#3a3f4b" stroke-width="0.5">
-          <rect x="14" y="3" width="7" height="8" rx="0.8"/>
-          <rect x="23" y="3" width="7" height="8" rx="0.8"/>
-          <rect x="32" y="3" width="7" height="8" rx="0.8"/>
-          <rect x="41" y="3" width="7" height="8" rx="0.8"/>
-        </g>
-        <circle class="cabinet-led" cx="51" cy="7" r="1.6"/>
-      </g>
-      <g transform="translate(13,50)">
-        <rect width="54" height="14" rx="1.5" fill="#252b36" stroke="#3d4453"/>
-        <rect x="3" y="3" width="7" height="8" rx="1" fill="#151922" stroke="#3d4453" stroke-width="0.5"/>
-        <g fill="#20242e" stroke="#3a3f4b" stroke-width="0.5">
-          <rect x="14" y="3" width="7" height="8" rx="0.8"/>
-          <rect x="23" y="3" width="7" height="8" rx="0.8"/>
-          <rect x="32" y="3" width="7" height="8" rx="0.8"/>
-          <rect x="41" y="3" width="7" height="8" rx="0.8"/>
-        </g>
-        <circle class="cabinet-led" cx="51" cy="7" r="1.6"/>
-      </g>
-      <g transform="translate(13,68)">
-        <rect width="54" height="14" rx="1.5" fill="#252b36" stroke="#3d4453"/>
-        <rect x="3" y="3" width="7" height="8" rx="1" fill="#151922" stroke="#3d4453" stroke-width="0.5"/>
-        <g fill="#20242e" stroke="#3a3f4b" stroke-width="0.5">
-          <rect x="14" y="3" width="7" height="8" rx="0.8"/>
-          <rect x="23" y="3" width="7" height="8" rx="0.8"/>
-          <rect x="32" y="3" width="7" height="8" rx="0.8"/>
-          <rect x="41" y="3" width="7" height="8" rx="0.8"/>
-        </g>
-        <circle class="cabinet-led" cx="51" cy="7" r="1.6"/>
-      </g>
-      <g transform="translate(13,86)">
-        <rect width="54" height="14" rx="1.5" fill="#252b36" stroke="#3d4453"/>
-        <rect x="3" y="3" width="7" height="8" rx="1" fill="#151922" stroke="#3d4453" stroke-width="0.5"/>
-        <g fill="#20242e" stroke="#3a3f4b" stroke-width="0.5">
-          <rect x="14" y="3" width="7" height="8" rx="0.8"/>
-          <rect x="23" y="3" width="7" height="8" rx="0.8"/>
-          <rect x="32" y="3" width="7" height="8" rx="0.8"/>
-          <rect x="41" y="3" width="7" height="8" rx="0.8"/>
-        </g>
-        <circle class="cabinet-led" cx="51" cy="7" r="1.6"/>
-      </g>
-    </g>
-    <!-- caster feet -->
-    <rect x="12" y="116" width="10" height="4" rx="1.5" fill="#2b313d"/>
-    <rect x="58" y="116" width="10" height="4" rx="1.5" fill="#2b313d"/>
-  </svg>
-</template>
 
 <h1 style="margin:0px; font-size: 36px">About</h1>
 
@@ -493,8 +159,6 @@ I was part of <a href="https://labs.globus.org/">Globus Labs</a> and worked with
   <p class="video-switch__caption">Animations made by <a href="https://dept-info.labri.fr/~thibault/" label="link to the Samuel THIBAULT's website">Samuel Thibault</a>. Both runs last the same time, so switching keeps the playback position.</p>
 </div>
 
-<script src="/assets/js/gpu.js"></script>
-<script src="/assets/js/desk-guy.js"></script>
 <script>
   // Cholesky capture switcher. Both runs have the same length, so the playback
   // position (and play/pause state) carries over when swapping schedulers —
@@ -537,23 +201,26 @@ I was part of <a href="https://labs.globus.org/">Globus Labs</a> and worked with
     });
   })();
 
-  // Discreet visitor counter backed by the free counterapi.dev service.
+  // Visitors of the home page (path "/"), from GoatCounter, which counts every page
+  // through _includes/analytics.html. Not /counter/TOTAL.json: the account also counts
+  // the HPC-conferences and howmuchcaffeine pages. Counts can be a few hours old, and
+  // the line stays hidden before the first visit is counted or if GoatCounter is blocked.
   (function () {
-    var el = document.getElementById('visitorCountNumber');
-    if (!el) return;
-    fetch('https://api.counterapi.dev/v1/maximegonthier-github-io/site-visits/up')
-      .then(function (r) { return r.json(); })
+    var line = document.getElementById('visitorCount');
+    if (!line || !window.fetch) return;
+    fetch('https://{{ site.goatcounter }}.goatcounter.com/counter/' + encodeURIComponent('/') + '.json')
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
       .then(function (data) {
-        if (data && typeof data.count === 'number') {
-          el.textContent = data.count.toLocaleString();
-        } else {
-          throw new Error('bad response');
-        }
+        // count is a string with thousands separators, e.g. "1,234"
+        document.getElementById('visitorCountNumber').textContent = data.count;
+        document.getElementById('visitorCountLabel').textContent = data.count === '1' ? 'visitor' : 'visitors';
+        line.hidden = false;
       })
       .catch(function () {
-        // Keep the line visible even if the request is blocked/offline
-        // (e.g. an ad-blocker), just show a neutral placeholder.
-        el.textContent = '?';
+        // Blocked, offline or no visit counted yet: keep the line hidden.
       });
   })();
 </script>

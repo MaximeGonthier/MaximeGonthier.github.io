@@ -1,4 +1,4 @@
-// Interactive compute cluster on the homepage hero.
+// Interactive compute cluster on the "My Supercomputer" page (/supercomputer/).
 //  - you start with a single CPU in the active zone
 //  - "Compute" fires one round: every active machine gets fed its batch of tasks
 //    (CPU 1, GPU 5, node 21, cabinet 105), revs up, and banks them
@@ -8,6 +8,9 @@
 //    already own (4 GPUs + 1 CPU, then 5 nodes), which consumes the parts
 //  - the machine room holds a fixed number of cells, so once it is full the only
 //    way to keep growing is to assemble — a node is smaller than its five parts
+//  - every task computed heats the room up; at 100% the machines overheat and
+//    shut down until it has cooled back to 50%. Heat drains away on its own, and
+//    cooling units (sold for tasks, they take no room) cut the heat of each task
 // Progress is kept in localStorage. Kept external so kramdown/SmartyPants can't mangle the JS.
 (function () {
   var chassis   = document.getElementById('gpuPlayground');
@@ -18,7 +21,11 @@
   var resetBtn  = document.getElementById('resetBtn');
   var balanceEl = document.getElementById('taskBalance');
   var totalEl   = document.getElementById('taskTotal');
+  var heatFill  = document.getElementById('heatFill');
+  var heatValue = document.getElementById('heatValue');
+  var heatRound = document.getElementById('heatRound');
   if (!chassis || !taskLayer || !zone || !shopEl || !feedBtn) return;
+  var feedLabel = feedBtn.textContent;
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var colors = ['#22d3ee', '#a855f7', '#f472b6', '#38bdf8', '#facc15', '#34d399', '#fb7185'];
@@ -52,15 +59,31 @@
     }
     item.blurb = item.rate + (item.rate === 1 ? ' task' : ' tasks') + ' / round';
   });
+  // Cooling is an upgrade, not a machine: it takes no room and never computes.
+  ITEMS.cooling = { label: 'Cooling', base: 40, blurb: '\u221210% heat / task' };
+  var SHOP = ['cpu', 'gpu', 'cooling', 'node', 'cabinet'];
+
   var STORE_KEY = 'mg-lab-v1';
+
+  // ---- Heat ----
+  // Heat is a percentage of the overheat threshold, for the whole machine room:
+  // every task computed adds HEAT_PER_TASK to it, so a bigger cluster heats up
+  // faster. At 100% the machines shut down until the room is back under
+  // RESUME_AT. Heat drains on its own, half of it every HALF_LIFE seconds (so a
+  // hot room cools faster than a warm one), also while the page is closed. Each
+  // cooling unit cuts the heat of a task by 10%, compounding: n units leave 0.9^n.
+  var HEAT_PER_TASK = 0.5;
+  var COOLING_CUT = 0.9;
+  var HALF_LIFE = 5;
+  var RESUME_AT = 50;
 
   // The machine room is a fixed-size box, so the rack has a finite footprint.
   // Each machine takes up roughly its own width in cells (a cell is about the
-  // width of a CPU); the budget is what fits in the zone before it overflows.
+  // width of a CPU); the budget is about two rows of the full-width room.
   // Assembling always frees cells — 4 GPUs + 1 CPU take 9, the node takes 3 —
   // so it is the way out when the room fills up.
   var CELLS = { cpu: 1, gpu: 2, node: 3, cabinet: 2 };
-  var CAPACITY = 24;
+  var CAPACITY = 48;
 
   // At most this many task circles fly per round — a cluster of racks would
   // otherwise spawn hundreds of nodes. Machines past the budget still pay out.
@@ -76,7 +99,11 @@
       balance: 0,
       lifetime: 0,
       owned:  { cpu: 1, gpu: 0, node: 0, cabinet: 0 },
-      bought: { cpu: 0, gpu: 0, node: 0, cabinet: 0 }
+      bought: { cpu: 0, gpu: 0, node: 0, cabinet: 0 },
+      cooling: 0,
+      heat: 0,          // heat when it was last set, at heatAt (ms since epoch)
+      heatAt: 0,
+      overheated: false
     };
   }
   var state = freshState();
@@ -100,6 +127,11 @@
       });
       state.balance = Math.max(0, Math.floor(state.balance) || 0);
       state.lifetime = Math.max(0, Math.floor(state.lifetime) || 0);
+      // Saves from before the heat system have none of these: a cold room.
+      state.cooling = Math.max(0, Math.floor(state.cooling) || 0);
+      state.heat = Math.min(100, Math.max(0, Number(state.heat) || 0));
+      state.heatAt = Number(state.heatAt) || 0;
+      state.overheated = !!state.overheated;
     }
   } catch (e) { /* no storage, or junk in it: start fresh */ }
 
@@ -107,8 +139,33 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
   }
   function price(kind) {
-    return Math.ceil(ITEMS[kind].base * Math.pow(GROWTH, state.bought[kind]));
+    var n = kind === 'cooling' ? state.cooling : state.bought[kind];
+    return Math.ceil(ITEMS[kind].base * Math.pow(GROWTH, n));
   }
+
+  // Heat is stored as (value, time) and drained on read, so nothing has to run
+  // while the room cools, not even when the page is closed.
+  function heatNow() {
+    if (!state.heat) return 0;
+    var seconds = Math.max(0, Date.now() - state.heatAt) / 1000;
+    var h = state.heat * Math.pow(0.5, seconds / HALF_LIFE);
+    return h < 0.5 ? 0 : h;
+  }
+  function heatFactor() { return Math.pow(COOLING_CUT, state.cooling); }
+  function tasksPerRound() {
+    var n = 0;
+    KINDS.forEach(function (k) { n += ITEMS[k].rate * state.owned[k]; });
+    return n;
+  }
+  function heatPerRound() { return tasksPerRound() * HEAT_PER_TASK * heatFactor(); }
+  function overheated() {
+    if (state.overheated && heatNow() < RESUME_AT) {
+      state.overheated = false;
+      save();
+    }
+    return state.overheated;
+  }
+  function fmtPct(x) { return x < 10 ? x.toFixed(1).replace(/\.0$/, '') : String(Math.round(x)); }
 
   // ---- Room capacity ----
   function usedCells() {
@@ -175,31 +232,71 @@
     totalEl.textContent = state.lifetime;
     var meter = document.getElementById('rackMeter');
     if (meter) meter.textContent = usedCells() + '/' + CAPACITY;
+    renderHeat();
+  }
+
+  // The heat bar, the machines' glow, and the Compute button, which is off while
+  // the room is overheated.
+  function renderHeat() {
+    var h = heatNow();
+    var hot = overheated();
+    if (heatFill) heatFill.style.width = h.toFixed(1) + '%';
+    if (heatValue) heatValue.textContent = Math.round(h) + '%';
+    if (heatRound) heatRound.textContent = '+' + fmtPct(heatPerRound()) + '% / round';
+    chassis.classList.toggle('overheated', hot);
+    chassis.style.setProperty('--heat-blur', (h / 100 * 16).toFixed(1) + 'px');
+    chassis.style.setProperty('--heat-glow', 'rgba(255, 96, 48, ' + (h / 100 * 0.9).toFixed(2) + ')');
+    feedBtn.disabled = hot;
+    feedBtn.textContent = hot ? 'Cooling down\u2026' : feedLabel;
+    feedBtn.title = hot ? 'Overheated: the machines restart once the room is back under ' + RESUME_AT + '%' : '';
+  }
+
+  // Redraws the heat while it drains, and stops once the room is cold.
+  var ticker = null;
+  function tick() {
+    var wasHot = state.overheated;
+    renderHeat();
+    if (wasHot && !state.overheated) toast('Back under ' + RESUME_AT + '%: the machines are back online.');
+    if (heatNow() === 0 && ticker) { clearInterval(ticker); ticker = null; }
+  }
+  function startTicker() {
+    if (!ticker) ticker = setInterval(tick, 200);
   }
 
   function renderShop() {
-    KINDS.forEach(function (kind) {
+    SHOP.forEach(function (kind) {
       var item = ITEMS[kind];
       var craft = !!item.parts;
+      var cooling = kind === 'cooling';
       var btn = shopEl.querySelector('.shop-item[data-kind="' + kind + '"]');
       if (!btn) {
         btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'shop-item' + (craft ? ' shop-item--craft' : '');
+        btn.className = 'shop-item' + (craft ? ' shop-item--craft' : '') + (cooling ? ' shop-item--cooling' : '');
         btn.dataset.kind = kind;
         btn.innerHTML =
           '<span class="shop-name">' + item.label + '</span>' +
-          (item.madeOf ? '<span class="shop-made">' + item.madeOf + '</span>' : '') +
+          (item.madeOf || cooling ? '<span class="shop-made">' + (item.madeOf || '') + '</span>' : '') +
           '<span class="shop-blurb">' + item.blurb + '</span>' +
           '<span class="shop-price"></span>';
         btn.addEventListener('click', function () {
-          if (craft) { assemble(kind); } else { purchase(kind); }
+          if (craft) { assemble(kind); } else if (cooling) { buyCooling(); } else { purchase(kind); }
         });
         shopEl.appendChild(btn);
       }
 
       var priceEl = btn.querySelector('.shop-price');
-      if (craft) {
+      if (cooling) {
+        var coolCost = price(kind);
+        btn.querySelector('.shop-made').textContent = state.cooling
+          ? state.cooling + ' installed (\u2212' + Math.round((1 - heatFactor()) * 100) + '%)'
+          : 'None installed';
+        priceEl.textContent = coolCost + ' tasks';
+        btn.disabled = state.balance < coolCost;
+        btn.title = state.balance < coolCost
+          ? 'Need ' + (coolCost - state.balance) + ' more tasks'
+          : 'Buy a cooling unit for ' + coolCost + ' tasks: each task then makes 10% less heat';
+      } else if (craft) {
         var missing = missingParts(kind);
         priceEl.textContent = 'Assemble';
         btn.disabled = missing.length > 0;
@@ -296,6 +393,20 @@
     state.bought[kind]++;
     state.owned[kind]++;
     renderZone(kind);
+    renderShop();
+    renderCounters();
+    save();
+  }
+
+  // Cooling units are bought with tasks too, but take no room in the rack.
+  function buyCooling() {
+    var cost = price('cooling');
+    if (state.balance < cost) {
+      toast('Not enough tasks: a cooling unit costs ' + cost + ' and you have ' + state.balance + '.');
+      return;
+    }
+    state.balance -= cost;
+    state.cooling++;
     renderShop();
     renderCounters();
     save();
@@ -421,8 +532,26 @@
   var generation = 0;
 
   function compute() {
+    if (overheated()) {
+      renderHeat();
+      return;
+    }
     var machines = zone.querySelectorAll('.machine');
     if (!machines.length) return;
+
+    // The whole round's heat lands at once. The round that tips the room over
+    // 100% still pays out; the machines shut down after it.
+    state.heat = Math.min(100, heatNow() + heatPerRound());
+    state.heatAt = Date.now();
+    if (state.heat >= 100) {
+      state.overheated = true;
+      toast('Overheated! The machines shut down until the room is back under ' + RESUME_AT +
+            '%. Each cooling unit cuts the heat of every task by 10%.');
+    }
+    save();
+    renderHeat();
+    startTicker();
+
     var budget = PARTICLE_BUDGET;
     for (var i = 0; i < machines.length; i++) {
       var kind = machines[i].dataset.kind;
@@ -443,6 +572,7 @@
     renderZone();
     renderShop();
     renderCounters();
+    tick();
   }
 
   feedBtn.addEventListener('click', compute);
@@ -451,4 +581,5 @@
   renderZone();
   renderShop();
   renderCounters();
+  if (heatNow() > 0) startTicker();
 })();
