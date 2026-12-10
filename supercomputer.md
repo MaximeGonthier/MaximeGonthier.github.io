@@ -311,4 +311,4 @@ does_not_need_title: true
   </svg>
 </template>
 
-<script src="/assets/js/gpu.js"></script>
+<script src="/assets/js/gpu.js?v={{ site.time | date: '%s' }}"></script>
