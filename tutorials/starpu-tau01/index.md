@@ -97,6 +97,9 @@ STARPU_SCHED=darts ./stencil/implicit_stencil
 
 ### Run your own code
 
+Back to the slides. 
+Then do:
+
 The tutorial's own stencil is in [stencil.tar.xz](/tutorials/starpu-tau01/stencil.tar.xz).
 
 Download it on TAU:
