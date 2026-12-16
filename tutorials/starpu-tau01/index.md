@@ -118,16 +118,12 @@ STARPU_NCUDA=0 ./stencil -check
 
 To see how the speedup changes with the number of cores, set the number of CPU workers with `STARPU_NCPU`.
 ```bash
-for ncpu in 1 2 4 8 16 32 48; do
+for ncpu in 8 16 32; do
   STARPU_NCUDA=0 STARPU_NCPU=$ncpu ./stencil -check | grep -E 'workers|speedup'
 done
 ```
 
-To see how the tasks were spread over the cores and using the GPUs:
-```bash
-STARPU_WORKER_STATS=1 ./stencil
-```
-
+We can see that performance degraded on 32 cores. Why is that? Let's try with a different number of blocks.
 `-n` sets the grid size, `-b` the number of blocks per dimension and `-i` the number of iterations.
 
 ### Tile size
@@ -141,6 +137,6 @@ for tile in 8192 4096 2048 1024 512 256 128 64 32; do
 done
 ```
 
-Large tiles give fewer tasks than there are cores, so some cores have nothing to do. Small tiles give many tiny tasks, and the cost of managing them becomes larger than the computation. The best time is in between.
+Large tiles give fewer tasks than there are cores, so some cores have nothing to do. Small tiles give many tiny tasks, and the cost of managing them becomes larger than the computation. The best time is in between and have to be found on your given application.
 
 </div>
