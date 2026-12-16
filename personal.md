@@ -48,8 +48,10 @@ I used to enter photography contests regularly, and won three of them. Here are 
 
 ## Volunteer Guide in Bordeaux
 I love Bordeaux, so I became a Greeter there. A Greeter takes small groups of visitors on free walks around the city, showing them around and chatting along the way. We are not professional guides and take no money for it.
-Here is the route I usually walk people through:
+Here are the two routes I usually walk people through:
 
-![My Bordeaux greeter itinerary](/assets/guide.png){: .img-fluid }
+![My Bordeaux greeter itinerary through the city center](/assets/guide1.png){: .img-fluid }
+
+![My Bordeaux greeter itinerary from the Jardin Public to the Chartrons](/assets/guide2.png){: .img-fluid }
 
 ---

@@ -12,6 +12,8 @@ does_not_need_title: true
 
 <h1 class="page-title">StarPU on TAU01</h1>
 
+The slides of this tutorial are available here: [starpu_tutorial.pdf](/tutorials/starpu-tau01/starpu_tutorial.pdf).
+
 ## 1. Connect
 
 ## 2. Install the StarPU build dependencies
@@ -97,7 +99,7 @@ STARPU_SCHED=darts ./stencil/implicit_stencil
 
 ### Run your own code
 
-Back to the slides. 
+Back to the [slides](/tutorials/starpu-tau01/starpu_tutorial.pdf). 
 Then do:
 
 The tutorial's own stencil is in [stencil.tar.xz](/tutorials/starpu-tau01/stencil.tar.xz).
