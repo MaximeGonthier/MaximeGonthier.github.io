@@ -150,10 +150,16 @@ does_not_need_title: true
     </thead>
     <tbody>
       <tr>
+        <td>Multicore and GPU Programming</td>
+        <td>Co-instructor</td>
+        <td>2nd-year engineering, Enseirb–Matmeca</td>
+        <td>2027</td>
+      </tr>
+      <tr>
         <td>Applied Algorithms</td>
         <td>Co-instructor &amp; project designer</td>
         <td>Master (M2), Univ. of Bordeaux</td>
-        <td>2026 <span class="tag-ongoing">ongoing</span></td>
+        <td>2026</td>
       </tr>
       <tr>
         <td>Network Programming (C project)</td>
